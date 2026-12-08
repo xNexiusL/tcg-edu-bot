@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alice&family=Sacramento&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="page.css" />
+    <title>Chloris Décoration</title>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <strong>Chloris <br />Décoration</strong>
+      </h1>
+      <p class="texte-header">Sublimer vos instants, préserver demain.</p>
+      <!-- ---------------------PARTIE HTML DU MENU, A DROITE DU NOM DE L'ENTREPRISE---------------- -->
+      <nav class="menu">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="#prestations">Nos prestations</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#avis">Avis clients</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <!-- -------------------------------------------FIN PARTIE HTML DU MENU------------------------------------------------------------ -->
+    <div class="presentation">
+      <h2>Donnons vie à vos plus beaux moments</h2>
+
+      <p>
+        Nous croyons que chaque événement mérite une atmosphère unique, à la
+        hauteur de vos émotions et de vos envies. Spécialisés dans la décoration
+        événementielle écoresponsable, nous imaginons des univers où créativité,
+        élégance et respect de l’environnement se rencontrent. Qu’il s’agisse
+        d’un mariage, d’un anniversaire, d’un événement professionnel ou d’une
+        célébration saisonnière, nous vous accompagnons dans la création d’une
+        ambiance personnalisée et mémorable. Parce que les plus beaux souvenirs
+        peuvent aussi être respectueux de notre planète, faisons ensemble de
+        votre événement un instant inoubliable.
+      </p>
+
+      <!-- Ajoute ici les autres paragraphes -->
+    </div>
+    <!-- -----------------PARTIE HTML DU CARROUSSEL------------------- -->
+    <section class="image_defile" aria-label="Nos prestations">
+      <h2><u>Nos prestations</u></h2>
+      <input
+        type="radio"
+        name="slider"
+        id="slide1"
+        aria-label="Photo 1"
+        checked
+      />
+      <input type="radio" name="slider" id="slide2" aria-label="Photo 2" />
+      <input type="radio" name="slider" id="slide3" aria-label="Photo 3" />
+      <input type="radio" name="slider" id="slide4" aria-label="Photo 4" />
+      <div class="slider-viewport">
+        <div class="slider-content">
+          <img
+            class="photo1"
+            src="img1.webp"
+            alt="Prestation de décoration 1"
+          />
+          <img
+            class="photo2"
+            src="img2.webp"
+            alt="Prestation de décoration 2"
+          />
+          <img
+            class="photo3"
+            src="img3.webp"
+            alt="Prestation de décoration 3"
+          />
+          <img
+            class="photo4"
+            src="img4.webp"
+            alt="Prestation de décoration 4"
+          />
+        </div>
+        <div class="navigation nav1">
+          <label for="slide4" class="fleche" aria-label="Photo précédente"
+            >&#10094;</label
+          >
+          <label for="slide2" class="fleche" aria-label="Photo suivante"
+            >&#10095;</label
+          >
+        </div>
+        <div class="navigation nav2">
+          <label for="slide1" class="fleche" aria-label="Photo précédente"
+            >&#10094;</label
+          >
+          <label for="slide3" class="fleche" aria-label="Photo suivante"
+            >&#10095;</label
+          >
+        </div>
+        <div class="navigation nav3">
+          <label for="slide2" class="fleche" aria-label="Photo précédente"
+            >&#10094;</label
+          >
+          <label for="slide4" class="fleche" aria-label="Photo suivante"
+            >&#10095;</label
+          >
+        </div>
+        <div class="navigation nav4">
+          <label for="slide3" class="fleche" aria-label="Photo précédente"
+            >&#10094;</label
+          >
+          <label for="slide1" class="fleche" aria-label="Photo suivante"
+            >&#10095;</label
+          >
+        </div>
+      </div>
+    </section>
+    <!-- --------------FIN PARTIE HTML DU CARROUSSEL-------------------- -->
+
+    <!-- -----PARTIE DU HTML QUI COMPORTE LES FLECHES DE REDIRECTION----- -->
+    <section class="liens-prestations">
+      <a href="page1.html" class="bouton-fleche"> bouton redirection 1 </a>
+
+      <a href="page2.html" class="bouton-fleche"> bouton redirection 2 </a>
+
+      <a href="page3.html" class="bouton-fleche"> bouton redirection 3 </a>
+
+      <a href="page4.html" class="bouton-fleche"> bouton redirection 4 </a>
+    </section>
+    <!-- -----FIN DE PARTIE DU HTML QUI COMPORTE LES FLECHES DE REDIRECTION----- -->
+
+    <!-- ------------------------PARTIE HTML AVIS CLIENTS------------------------ -->
+    <section>
+      <h2 class="avis"><u>Avis Clients</u></h2>
+    </section>
+
+    <!-- -----------------------PARTIE HTML FOOTER---------------------------- -->
+    <footer id="contact">
+      <h2>Contactez-nous</h2>
+      <p>Une question, un projet, une envie de décoration ?</p>
+      <div class="footer-contenu">
+        <img src="logo.webp" class="logo" alt="Chloris Décoration" />
+
+        <address class="footer-contact">
+          <div>
+            <img src="icones/localisation.png" alt="" />
+            <strong>Notre adresse</strong>
+            <span>Adresse à renseigner</span>
+          </div>
+
+          <div>
+            <img src="icones/telephone.png" alt="" />
+            <strong>Téléphone</strong>
+            <span>Numéro à renseigner</span>
+          </div>
+
+          <div>
+            <img src="icones/email.png" alt="" />
+            <strong>Adresse e-mail</strong>
+            <a href="mailto:contact@chloris.example">
+              contact@chloris.example
+            </a>
+          </div>
+        </address>
+      </div>
+
+      <p class="footertext">Chloris Décoration</p>
+    </footer>
+  </body>
+</html>

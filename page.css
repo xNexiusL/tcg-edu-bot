@@ -1,0 +1,405 @@
+html {
+  background-color: #2e4d42;
+}
+
+/* PARTIE CSS DU HEADER ET BODY */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2e4d42;
+  height: 180px;
+  padding-right: 40px;
+  gap: 30px;
+}
+h1 {
+  font-family: "Sacramento", cursive;
+  font-size: 50px;
+  color: #fffff0;
+  line-height: 1;
+  margin: 0;
+  text-align: left;
+  padding-left: 40px;
+}
+.texte-header {
+  font-family: "Alice", serif;
+  font-size: 20px;
+  color: #fffff0;
+  text-align: center;
+  font-style: italic;
+  margin: 0;
+  max-width: 250px;
+}
+h2 {
+  font-family: "Sacramento", serif;
+  color: #a44c3a;
+  font-size: 55px;
+}
+h2.avis {
+  font-family: "Sacramento", serif;
+  color: #a44c3a;
+  font-size: 55px;
+  text-align: center;
+}
+body {
+  margin: 0;
+  font-family: "Alice", serif;
+  font-size: 18px;
+  background-color: #e2d2ba;
+}
+button {
+  font-family: "Alice", serif;
+  font-size: 18px;
+}
+
+/* PARTIE CSS DE LA PRESENTATION (AVANT DEFILEMENT PHOTOS) */
+.presentation {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 30px;
+  color: #2e4d42;
+}
+
+.presentation h2 {
+  text-align: center;
+  font-family: "Sacramento", cursive;
+  font-size: 55px;
+  color: #a44c3a;
+  margin-bottom: 25px;
+}
+
+.presentation p {
+  text-align: center;
+  font-family: "Alice", serif;
+  font-size: 20px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* PARTIE CSS DU CARROUSSEL */
+.image_defile {
+  text-align: center;
+  color: #a44c3a;
+}
+.image_defile input {
+  position: absolute;
+  opacity: 0;
+}
+.slider-viewport {
+  position: relative;
+  max-width: 1000px;
+  margin: auto;
+}
+.slider-content {
+  position: relative;
+  height: clamp(220px, 45vw, 440px);
+  overflow: hidden;
+}
+.slider-content img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42%;
+  height: 90%;
+  object-fit: contain;
+  border-radius: 12px;
+  transition:
+    transform 0.45s ease,
+    opacity 0.45s ease;
+}
+
+/* Par defaut, masquer la photo opposee */
+.slider-content img {
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Photo centrale */
+#slide1:checked ~ .slider-viewport .photo1,
+#slide2:checked ~ .slider-viewport .photo2,
+#slide3:checked ~ .slider-viewport .photo3,
+#slide4:checked ~ .slider-viewport .photo4 {
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Photo de gauche */
+#slide1:checked ~ .slider-viewport .photo4,
+#slide2:checked ~ .slider-viewport .photo1,
+#slide3:checked ~ .slider-viewport .photo2,
+#slide4:checked ~ .slider-viewport .photo3 {
+  transform: translate(-125%, -50%) scale(0.4);
+  z-index: 1;
+  opacity: 0.65;
+  pointer-events: auto;
+}
+
+/* Photo de droite */
+#slide1:checked ~ .slider-viewport .photo2,
+#slide2:checked ~ .slider-viewport .photo3,
+#slide3:checked ~ .slider-viewport .photo4,
+#slide4:checked ~ .slider-viewport .photo1 {
+  transform: translate(25%, -50%) scale(0.4);
+  z-index: 1;
+  opacity: 0.65;
+  pointer-events: auto;
+}
+
+.navigation {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 3;
+}
+#slide1:checked ~ .slider-viewport .nav1,
+#slide2:checked ~ .slider-viewport .nav2,
+#slide3:checked ~ .slider-viewport .nav3,
+#slide4:checked ~ .slider-viewport .nav4 {
+  display: flex;
+}
+.fleche {
+  pointer-events: auto;
+  cursor: pointer;
+  background: #9caf88;
+  color: #2e4d42;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+
+.image_defile input:focus-visible ~ .slider-viewport {
+  outline: 2px solid #1b3022;
+}
+
+/* FIN PARTIE CSS CARROUSSEL */
+
+/* PARTIE CSS FLECHES DE REDIRECTION */
+
+.liens-prestations {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  justify-items: center;
+  gap: 30px 100px;
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 30px;
+}
+
+.bouton-fleche {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 300px;
+  max-width: 100%;
+  min-height: 100px;
+  box-sizing: border-box;
+  padding: 15px 50px 15px 15px;
+
+  background-color: #2e4d42;
+  color: #fffff0;
+
+  font-family: "Alice", serif;
+  font-size: 22px;
+  text-align: center;
+  text-decoration: none;
+
+  clip-path: polygon(0 0, 85% 0, 100% 50%, 85% 100%, 0 100%);
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.bouton-fleche:hover {
+  background-color: #9caf88;
+  color: #2e4d42;
+  transform: scale(1.05);
+}
+/* FIN PARTIE CSS FLECHES REDIRECTION */
+
+/* ADAPTATION FLECHES REDIRECTION POUR TELEPHONE */
+@media (max-width: 768px) {
+  .liens-prestations {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+/* FIN ADAPTATION FLECHES REDIRECTION POUR TELEPHONE */
+
+/* PARTIE CSS MENU */
+
+.menu {
+  background-color: transparent;
+}
+
+.menu ul {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  display: block;
+  padding: 10px 15px;
+  color: #fffff0;
+  text-decoration: none;
+  font-family: "Alice", serif;
+  font-size: 20px;
+  border-radius: 5px;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background-color: #9caf88;
+  color: #2e4d42;
+}
+
+@media (max-width: 1000px) {
+  header {
+    flex-direction: column;
+    height: auto;
+    padding: 25px 15px;
+    gap: 20px;
+  }
+
+  header h1 {
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .menu ul {
+    justify-content: center;
+  }
+
+  .menu a {
+    font-size: 16px;
+  }
+}
+
+/* FIN PARTIE CSS MENU */
+
+/* PARTIE CSS FOOTER */
+
+footer {
+  background-color: #2e4d42;
+  color: #fffff0;
+  text-align: center;
+  padding: 35px 20px 20px;
+}
+
+footer h2 {
+  font-family: "Sacramento", cursive;
+  font-size: 45px;
+  font-weight: 400;
+  color: #fffff0;
+  margin: 0 0 10px;
+}
+
+.footer-contact div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+.footer-contact div img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background-color: #fffff0;
+  border-radius: 50%;
+  padding: 5px;
+  box-sizing: border-box;
+}
+
+.footer-contact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  justify-items: center;
+  gap: 25px;
+  max-width: 900px;
+  margin: 30px auto;
+  font-style: normal;
+}
+.footer-contact a {
+  color: #fffff0;
+  text-decoration: none;
+}
+.footer-contact a:hover,
+.footer-contact a:focus-visible {
+  color: #9caf88;
+  text-decoration: underline;
+}
+
+.footertext {
+  border-top: 1px solid #9caf88;
+  padding-top: 20px;
+  margin: 0;
+  font-size: 14px;
+}
+footer .logo {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 150px;
+  height: auto;
+  margin: 0;
+  object-fit: contain;
+}
+.footer-contenu {
+  position: relative;
+  padding: 20px 170px;
+}
+@media (max-width: 768px) {
+  .footer-contact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .footer-contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer-contenu {
+    padding: 0;
+  }
+
+  footer .logo {
+    position: static;
+    transform: none;
+    margin: 20px auto;
+  }
+}
+
+/* FIN PARTIE CSS FOOTER */
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-content img {
+    transition: none;
+  }
+}
